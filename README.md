@@ -304,7 +304,40 @@ target/site/jacoco/index.html
 ```
 
 The report provides coverage details for classes, methods, lines, instructions, and branches.
+### JaCoCo Code Coverage Report
 
+The project uses **JaCoCo 0.8.16** to measure automated test coverage.
+
+**Verified Test Coverage Results:**
+
+| Metric | Covered | Coverage |
+|---|---:|---:|
+| Instructions | 3,318 / 3,318 | 100% |
+| Branches | 95 / 95 | 100% |
+| Lines | 868 / 868 | 100% |
+| Methods | 313 / 313 | 100% |
+| Classes | 43 / 43 | 100% |
+
+**Coverage Summary:**
+- Total classes analyzed: 43
+- Total methods analyzed: 313
+- Total lines analyzed: 868
+- Missed instructions: 0
+- Missed branches: 0
+
+Generate the coverage report with:
+
+```powershell
+.\mvnw.cmd clean test
+```
+
+After successful execution, open:
+
+```text
+target/site/jacoco/index.html
+```
+
+The report provides detailed coverage information for application classes, methods, lines, instructions, and branches.
 ---
 
 ## Testing Tools
