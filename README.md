@@ -56,6 +56,27 @@ This project demonstrates the development of a secure, layered backend applicati
     - JaCoCo code coverage reporting
 
 ---
+## API Screenshots
+
+The following screenshots demonstrate the application's REST API functionality and sample responses.
+
+### 1. JWT Authentication
+![JWT Authentication](screenshots/JWT_Authentication_API_Visual.png)
+
+### 2. Product Management
+![Product Management](screenshots/Product_Management_API_Visual.png)
+
+### 3. Category Management
+![Category Management](screenshots/Category_Management_API_Visual.png)
+
+### 4. Shopping Cart
+![Shopping Cart](screenshots/Shopping_Cart_API_Visual.png)
+
+### 5. Order Management
+![Order Management](screenshots/Order_Management_API_Visual.png)
+
+### 6. Payment Management
+![Payment Management](screenshots/Payment_Management_API_Visual.png)
 
 ## Technology Stack
 
@@ -76,24 +97,28 @@ This project demonstrates the development of a secure, layered backend applicati
 
 ---
 
+
 ## Application Architecture
 
-The application follows a layered architecture:
+The application follows a layered architecture with JWT-based authentication and centralized exception handling.
 
-```text
-Client (Postman / REST Client)
-            |
-            v
-      Controllers
-            |
-            v
-        Services
-            |
-            v
-      Repositories
-            |
-            v
-       MySQL DB
+```mermaid
+flowchart TD
+    A["Client (Postman / REST Client)"] --> B["Spring Security & JWT Filter"]
+    B --> C["REST Controllers"]
+
+    C --> D["DTOs (Request / Response)"]
+    D --> E["Service Layer"]
+
+    E --> F["Repository Layer"]
+    F --> G[("MySQL Database")]
+
+    E -.-> H["Global Exception Handler"]
+    E -.-> I["JPA Specifications<br/>Dynamic Filtering"]
+
+    C --> J["Input Validation"]
+    J --> E
+```
 ```
 
 **Supporting components:**
@@ -106,6 +131,21 @@ Client (Postman / REST Client)
 - `specification` – Dynamic product filtering
 
 ---
+
+## Key Features
+
+- **User Authentication & Authorization:** Secure registration and login using Spring Security and JWT.
+- **Role-Based Access Control:** Separate USER and ADMIN permissions.
+- **Product Management:** Create, update, delete, search, and retrieve products.
+- **Category Management:** Organize products by categories.
+- **Shopping Cart:** Add, update, remove products, and calculate cart totals.
+- **Order Management:** Checkout, track orders, and manage order status transitions.
+- **Payment Management:** Process payments and maintain payment history.
+- **Dynamic Filtering:** Search and filter products using JPA Specifications.
+- **Input Validation:** Validate incoming API requests.
+- **Global Exception Handling:** Centralized handling of application errors.
+- **Automated Testing:** Unit and controller tests using JUnit and Mockito.
+- **Code Coverage:** JaCoCo reports with 100% coverage across the reported metrics.
 
 ## Project Structure
 
